@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>苗栗小五郎羽球排點</title>
+<style>
+  :root{
+    --green:#12a150;
+    --green-d:#0b7a3c;
+    --teal:#0d9488;
+    --bg:#f2f5f3;
+    --card:#ffffff;
+    --text:#16241c;
+    --sub:#6b7d72;
+    --line:#e3eae5;
+    --warn:#e07b39;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;
+    padding-bottom:30px;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:0 14px}
+
+  header{
+    background:linear-gradient(135deg,#12a150,#0d9488 70%,#0e7490);
+    color:#fff;padding:20px 0 22px;
+    border-radius:0 0 24px 24px;
+    box-shadow:0 6px 18px rgba(13,148,136,.22);
+  }
+  header .wrap{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:9px}
+  .brand .ico{font-size:24px}
+  .brand h1{font-size:17px;margin:0;font-weight:700;letter-spacing:.3px;line-height:1.25}
+  .brand .sub{font-size:11px;opacity:.82;margin-top:2px;letter-spacing:.4px}
+  .head-info{text-align:right;font-size:11.5px;opacity:.94;line-height:1.5}
+  .head-info b{font-size:17px;font-weight:700;display:block}
+
+  .tabs{
+    display:flex;background:#fff;border-radius:14px;padding:4px;margin:-14px 0 14px;
+    box-shadow:0 4px 14px rgba(22,36,28,.07);position:relative;z-index:2;
+  }
+  .tabs button{
+    flex:1;border:0;background:transparent;padding:10px 0;border-radius:11px;
+    font-size:14px;font-weight:600;color:var(--sub);cursor:pointer;font-family:inherit;transition:.18s;
+  }
+  .tabs button.on{background:var(--green);color:#fff;box-shadow:0 2px 8px rgba(18,161,80,.3)}
+
+  .card{
+    background:var(--card);border-radius:var(--radius);padding:16px;
+    margin-bottom:14px;box-shadow:0 2px 10px rgba(22,36,28,.05);
+  }
+  .card h2{font-size:14px;margin:0 0 12px;color:var(--sub);font-weight:600;letter-spacing:.4px;display:flex;align-items:center;justify-content:space-between}
+  .card h2 .tag{font-size:11px;background:#eef7f1;color:var(--green-d);padding:2px 8px;border-radius:20px;font-weight:600}
+
+  .row{display:flex;gap:8px}
+  input[type=text],input[type=number],select{
+    font-family:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--line);
+    border-radius:11px;background:#fbfdfb;color:var(--text);width:100%;outline:none;transition:.15s;
+  }
+  input:focus,select:focus{border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(18,161,80,.1)}
+  .btn{
+    border:0;border-radius:11px;padding:11px 16px;font-size:15px;font-weight:600;
+    font-family:inherit;cursor:pointer;background:var(--green);color:#fff;transition:.15s;white-space:nowrap;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn:disabled{background:#cdd8d1;cursor:not-allowed}
+  .btn.ghost{background:#eef3f0;color:var(--green-d)}
+  .btn.warn{background:#fdeee4;color:#b45a1c}
+  .btn.sm{padding:8px 12px;font-size:13px;border-radius:9px}
+  .btn.block{width:100%;padding:14px;font-size:16px;border-radius:13px}
+  .btn.big{width:100%;padding:15px;font-size:16.5px;border-radius:13px;box-shadow:0 6px 16px rgba(18,161,80,.25)}
+
+  .seg{display:flex;gap:6px;background:#f2f6f3;padding:4px;border-radius:12px}
+  .seg button{
+    flex:1;border:0;background:transparent;padding:9px 0;border-radius:9px;
+    font-size:14px;font-weight:600;color:var(--sub);font-family:inherit;cursor:pointer;transition:.15s;
+  }
+  .seg button.on{background:#fff;color:var(--green-d);box-shadow:0 1px 4px rgba(22,36,28,.1)}
+
+  /* 資訊條 */
+  .stat-bar{display:flex;gap:8px;margin-bottom:12px}
+  .stat-bar div{
+    flex:1;background:#f6faf7;border:1px solid #e8f0ea;border-radius:12px;
+    padding:9px 6px;text-align:center;
+  }
+  .stat-bar b{display:block;font-size:18px;color:var(--green-d);font-weight:700;line-height:1.2}
+  .stat-bar span{font-size:11px;color:var(--sub)}
+
+  /* 球場卡 */
+  .court{
+    border-radius:14px;padding:13px;margin-bottom:11px;border:1px solid #e8f0ea;background:#f8fbf9;
+  }
+  .court.playing{background:linear-gradient(180deg,#f0faf4,#f8fdfa);border-color:#cbe9d8;box-shadow:0 2px 10px rgba(18,161,80,.07)}
+  .court .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+  .court .cn{font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.5px}
+  .court.playing .cn{color:var(--green-d)}
+  .badge-live{
+    font-size:10px;background:var(--green);color:#fff;border-radius:20px;padding:1px 7px;
+    margin-left:5px;font-weight:700;vertical-align:1px;
+    animation:pulse 1.8s infinite;
+  }
+  .timer{
+    font-size:11.5px;font-weight:700;color:var(--teal);background:#e8f5f1;
+    border-radius:20px;padding:2px 9px;margin-left:7px;letter-spacing:.5px;
+    font-variant-numeric:tabular-nums;vertical-align:1px;
+  }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  .scorebox{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--sub)}
+  .scorebox input{
+    width:40px;padding:5px 2px;text-align:center;font-size:13px;border-radius:7px;
+  }
+  .teams{display:flex;align-items:center;gap:8px}
+  .team{flex:1;display:flex;flex-direction:column;gap:3px}
+  .team .pl{font-size:15px;font-weight:600}
+  .team .pl.dim{color:#a9b8ae;font-weight:500}
+
+  /* 可拖曳 / 可點選換位的球員位 */
+  .sl{
+    display:block;padding:5px 8px;border-radius:9px;background:#fff;
+    border:1px solid #e6efe9;touch-action:none;user-select:none;cursor:grab;
+    transition:.12s;
+  }
+  .sl:active{cursor:grabbing}
+  .sl.press{background:#eaf6ef;border-color:#bfe3cf}
+  .sl.sel{background:#12a150;color:#fff;border-color:#12a150;box-shadow:0 3px 10px rgba(18,161,80,.3)}
+  .sl.dragging{opacity:.45;background:#dff2e8;border-style:dashed}
+  .sl.over{border-color:var(--green);background:#e3f6ec;box-shadow:0 0 0 2px rgba(18,161,80,.18)}
+  .drag-tip{font-size:11px;color:#a8b8ae;margin-top:8px;text-align:center}
+  .preview{
+    background:linear-gradient(180deg,#f4fbf7,#f9fdfb);border:1px dashed #b6dfc8;
+  }
+  .preview .cn{color:var(--green-d)}
+  .vs{font-size:11px;color:#b3c1b8;font-weight:700;letter-spacing:1px}
+  .cempty{font-size:13px;color:#adbdb3;padding:6px 0 2px}
+  .court .acts{display:flex;gap:8px;margin-top:11px}
+  .court .acts .btn{flex:1}
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    padding:8px 13px;border-radius:20px;background:#f1f6f3;border:1px solid #e3eae5;
+    font-size:14px;font-weight:600;cursor:pointer;transition:.15s;user-select:none;
+    display:flex;align-items:center;gap:6px;
+  }
+  .chip:active{transform:scale(.95)}
+  .chip.on{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 3px 10px rgba(18,161,80,.25)}
+  .chip.playing{background:#eef2f0;color:#b0bdb5;border-color:#e6ece8;cursor:default}
+  .chip .mini{font-size:10px;opacity:.75;font-weight:500}
+
+  .plist{list-style:none;margin:0;padding:0}
+  .plist li{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #f0f4f1}
+  .plist li:last-child{border-bottom:0}
+  .idx{
+    width:24px;height:24px;flex:0 0 24px;border-radius:8px;background:#eef7f1;color:var(--green-d);
+    font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  }
+  .pname{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pmeta{font-size:11px;color:var(--sub);font-weight:400;margin-left:6px}
+  .lvl{
+    border:1px solid var(--line);background:#fff;border-radius:8px;font-size:12px;
+    padding:4px;color:var(--sub);font-family:inherit;width:52px;text-align:center;
+  }
+  .del{border:0;background:transparent;color:#c2cec6;font-size:18px;cursor:pointer;padding:2px 4px;line-height:1}
+  .del:active{color:var(--warn)}
+  .empty{text-align:center;color:#a9b8ae;font-size:13px;padding:20px 0}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;color:var(--sub);font-weight:600;font-size:12px;padding:6px 4px;border-bottom:1px solid var(--line)}
+  td{padding:8px 4px;border-bottom:1px solid #f3f7f4}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:0}
+  .bar{height:5px;border-radius:3px;background:#eef3f0;overflow:hidden;margin-top:4px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#12a150,#0d9488);border-radius:3px}
+
+  details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+  summary{font-size:13px;color:var(--sub);cursor:pointer;font-weight:600;outline:none}
+  textarea{
+    width:100%;min-height:80px;font-family:ui-monospace,Menlo,monospace;font-size:12px;
+    padding:10px;border:1px solid var(--line);border-radius:11px;background:#fbfdfb;
+    color:var(--sub);resize:vertical;outline:none;margin-top:10px;
+  }
+  .hint{font-size:12px;color:var(--sub);margin:8px 0 0;line-height:1.6}
+  .foot{text-align:center;font-size:11px;color:#b6c2ba;padding:16px 0 6px}
+  .toast{
+    position:fixed;left:50%;bottom:36px;transform:translate(-50%,16px);
+    background:rgba(22,36,28,.92);color:#fff;padding:10px 18px;border-radius:22px;
+    font-size:13.5px;opacity:0;transition:.25s;pointer-events:none;z-index:99;
+    max-width:80vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .hidden{display:none !important}
+
+  /* 隱藏平台自動生成標記（若在頁面內注入） */
+  [class*="watermark"],[id*="watermark"],
+  [class*="water-mark"],[class*="aiWatermark"],
+  [class*="ai-generated"],[class*="aiGenerate"],
+  [class*="generated-by"],[class*="powered-by"],
+  iframe[src*="watermark"]{display:none !important;opacity:0 !important;pointer-events:none !important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="ico">🏸</div>
+      <div>
+        <h1>苗栗小五郎羽球排點</h1>
+        <div class="sub">MIAOLI KOGORO · BADMINTON ROTATION</div>
+      </div>
+    </div>
+    <div class="head-info">
+      <b id="hPlayers">0</b>
+      報名 · <span id="hPlaying">0</span> 場上
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="tabs">
+    <button data-tab="signup" class="on">報名</button>
+    <button data-tab="court">上場</button>
+    <button data-tab="stats">紀錄</button>
+  </div>
+
+  <!-- ===== 視圖：上場（現場看板） ===== -->
+  <section id="view-court" class="hidden">
+
+    <div class="card">
+      <h2>場地數量 <span class="tag" id="capTag">最多 12 人上場</span></h2>
+      <div class="seg" id="courtSeg">
+        <button data-n="1">1 面</button>
+        <button data-n="2">2 面</button>
+        <button data-n="3">3 面</button>
+        <button data-n="4">4 面</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>場地現況 <span class="tag" id="liveTag">0 / 3 使用中</span></h2>
+
+      <div class="stat-bar">
+        <div><b id="sOnCourt">0</b><span>場上</span></div>
+        <div><b id="sQueue">0</b><span>預選</span></div>
+        <div><b id="sIdle">0</b><span>空閒</span></div>
+      </div>
+
+      <div id="courtBoard"></div>
+    </div>
+
+    <div class="card">
+      <h2>預選待上場 <span class="tag" id="queueTag">0 人</span></h2>
+      <div id="queueArea"></div>
+      <p class="hint" id="queueHint">在下方點球員加入預選，湊滿 4 人按「開始」就會排上空場地。</p>
+
+      <button class="btn big" id="startBtn" style="margin-top:12px">▶ 開始（排上場）</button>
+      <div class="row" style="margin-top:9px">
+        <button class="btn ghost sm" id="autoFillBtn" style="flex:1">自動排滿空場</button>
+        <button class="btn ghost sm" id="clearQueueBtn" style="flex:1">清空預選</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>球員名單 <span class="tag" id="poolTag">空閒 0 人</span></h2>
+      <div class="chips" id="poolArea"></div>
+      <div class="empty" id="poolEmpty">還沒有人報名，去「報名」頁加入球員 👉</div>
+    </div>
+
+  </section>
+
+  <!-- ===== 視圖：報名 ===== -->
+  <section id="view-signup">
+
+    <div class="card">
+      <h2>加入球員</h2>
+      <div class="row">
+        <input type="text" id="nameInput" placeholder="輸入球員名字，按 Enter 加入" autocomplete="off">
+        <button class="btn" id="addBtn">加入</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>已報名 <span class="tag" id="listCount">0 人</span></h2>
+      <ul class="plist" id="playerList"></ul>
+      <div class="empty" id="emptyTip">還沒有人報名</div>
+
+      <div class="row" style="margin-top:14px">
+        <button class="btn ghost sm" id="clearBtn" style="flex:1">清空名單</button>
+        <button class="btn ghost sm" id="exportBtn" style="flex:1">複製名單</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>大量匯入名單 / 共用資料（點開）</summary>
+        <p class="hint">每行一個名字，或用逗號、空白分隔。</p>
+        <textarea id="bulkInput" placeholder="小明&#10;阿華&#10;Kevin&#10;Amy"></textarea>
+        <button class="btn block" id="bulkBtn" style="margin-top:10px">匯入</button>
+
+        <div style="height:1px;background:var(--line);margin:16px 0"></div>
+
+        <p class="hint"><b>跨手機同步（手動）</b>：把資料碼複製給朋友，他在另一台貼上匯入，名單與場地現況就會完全一致。</p>
+        <textarea id="shareCode" placeholder="資料碼" readonly></textarea>
+        <div class="row" style="margin-top:8px">
+          <button class="btn ghost sm" id="copyCode" style="flex:1">複製資料碼</button>
+          <button class="btn ghost sm" id="importCode" style="flex:1">貼上並匯入</button>
+        </div>
+      </details>
+    </div>
+
+  </section>
+
+  <!-- ===== 視圖：紀錄 ===== -->
+  <section id="view-stats" class="hidden">
+
+    <div class="card">
+      <h2>球員統計</h2>
+      <table id="statTable">
+        <thead><tr>
+          <th>球員</th>
+          <th class="num" style="text-align:right">場次</th>
+          <th class="num" style="text-align:right">勝</th>
+          <th class="num" style="text-align:right">負</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty" id="statEmpty">還沒有資料</div>
+    </div>
+
+    <div class="card">
+      <h2>完成紀錄 <span class="tag" id="histTag">0 場</span></h2>
+      <div id="history"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn ghost sm" id="undoGame" style="flex:1">撤銷最後一場</button>
+        <button class="btn warn sm" id="resetAll" style="flex:1">清除紀錄</button>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="foot">資料存在這台裝置的瀏覽器 · 重新整理不會消失</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var KEY = "bdm_scheduler_v2";
+  var LV = { "": 2, "A": 3, "B": 2, "C": 1 };
+
+  var state = {
+    courtCount: 3,
+    players: [],   // {id,name,level}
+    courts: [],    // 長度 = courtCount，null 或 {a:[id,id],b:[id,id],score:["",""],startAt}
+    queue: [],     // 預選待上場 id
+    pairOrder: [], // 下一場出賽順序 [A1,A2,B1,B2]（可手動調整）
+    games: []      // 已完成 {a,b,score,at,court,dur}
+  };
+
+  /* ---------- 儲存 ---------- */
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY) || localStorage.getItem("bdm_scheduler_v1");
+      if(!raw) return;
+      var s = JSON.parse(raw);
+      if(!s) return;
+      state.players = Array.isArray(s.players) ? s.players : [];
+      state.games = Array.isArray(s.games) ? s.games : [];
+      state.queue = Array.isArray(s.queue) ? s.queue : [];
+      state.pairOrder = Array.isArray(s.pairOrder) ? s.pairOrder : [];
+      state.courtCount = s.courtCount || 3;
+      state.courts = Array.isArray(s.courts) ? s.courts : [];
+    }catch(e){}
+  }
+
+  /* ---------- 工具 ---------- */
+  function uid(){ return Math.random().toString(36).slice(2,9); }
+  function pkey(a,b){ return a<b ? a+"|"+b : b+"|"+a; }
+  function getP(id){
+    for(var i=0;i<state.players.length;i++) if(state.players[i].id===id) return state.players[i];
+    return null;
+  }
+  function pName(id){ var p=getP(id); return p?p.name:"（已刪除）"; }
+  function toast(msg){
+    var t=document.getElementById("toast");
+    t.textContent=msg; t.classList.add("show");
+    clearTimeout(t._tm); t._tm=setTimeout(function(){t.classList.remove("show");},1700);
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});
+  }
+
+  function fmtDur(sec){
+    sec = Math.max(0, Math.floor(sec || 0));
+    var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+    function p(n){ return (n<10?"0":"")+n; }
+    return h > 0 ? (h + ":" + p(m) + ":" + p(s)) : (p(m) + ":" + p(s));
+  }
+
+  // 每秒只更新計時文字，不重繪整頁（避免輸入框失焦）
+  function tick(){
+    (state.courts||[]).forEach(function(c, i){
+      var el = document.getElementById("tm-"+i);
+      if(!el) return;
+      if(!c){ el.textContent = ""; return; }
+      el.textContent = fmtDur(Math.floor((Date.now() - (c.startAt || Date.now()))/1000));
+    });
+  }
+  setInterval(tick, 1000);
+
+  function syncCourts(){
+    while(state.courts.length < state.courtCount) state.courts.push(null);
+    while(state.courts.length > state.courtCount){
+      var c = state.courts.pop();
+      if(c){
+        [c.a[0],c.a[1],c.b[0],c.b[1]].forEach(function(id){
+          if(state.queue.indexOf(id) < 0) state.queue.push(id);
+        });
+      }
+    }
+  }
+
+  function onCourtIds(){
+    var out = [];
+    (state.courts||[]).forEach(function(c){
+      if(c) out = out.concat([c.a[0],c.a[1],c.b[0],c.b[1]]);
+    });
+    return out;
+  }
+
+  /* ---------- 統計 ---------- */
+  function computeStats(){
+    var play={}, win={}, lose={}, par={}, opp={};
+    state.players.forEach(function(p){ play[p.id]=0; win[p.id]=0; lose[p.id]=0; });
+
+    function addPairs(a,b){
+      par[pkey(a[0],a[1])] = (par[pkey(a[0],a[1])]||0)+1;
+      par[pkey(b[0],b[1])] = (par[pkey(b[0],b[1])]||0)+1;
+      a.forEach(function(x){ b.forEach(function(y){ opp[pkey(x,y)] = (opp[pkey(x,y)]||0)+1; }); });
+    }
+    function addPlay(a,b){
+      [a[0],a[1],b[0],b[1]].forEach(function(id){ play[id]=(play[id]||0)+1; });
+    }
+
+    // 已完成的場次
+    state.games.forEach(function(g){
+      addPlay(g.a,g.b); addPairs(g.a,g.b);
+      var s1 = g.score ? parseInt(g.score[0],10) : NaN;
+      var s2 = g.score ? parseInt(g.score[1],10) : NaN;
+      if(!isNaN(s1) && !isNaN(s2)){
+        if(s1 > s2){
+          g.a.forEach(function(id){ win[id]=(win[id]||0)+1; });
+          g.b.forEach(function(id){ lose[id]=(lose[id]||0)+1; });
+        } else if(s2 > s1){
+          g.b.forEach(function(id){ win[id]=(win[id]||0)+1; });
+          g.a.forEach(function(id){ lose[id]=(lose[id]||0)+1; });
+        }
+      }
+    });
+
+    // 場上的人不預先計入：只有「打到結束」才會 +1 場
+    // （中途被換下來的人不記場次；換上去的人也要等這場結束才記）
+
+    return { play:play, win:win, lose:lose, par:par, opp:opp };
+  }
+
+  /* ---------- 排點演算法 ---------- */
+  function bestSplit(four, st){
+    var combos = [[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]];
+    var best=null, bestCost=Infinity;
+    combos.forEach(function(pr){
+      var t1=pr[0], t2=pr[1], cost=0;
+      cost += (st.par[pkey(four[t1[0]].id, four[t1[1]].id)]||0) * 12;
+      cost += (st.par[pkey(four[t2[0]].id, four[t2[1]].id)]||0) * 12;
+      t1.forEach(function(i){
+        t2.forEach(function(j){
+          cost += (st.opp[pkey(four[i].id, four[j].id)]||0) * 3;
+        });
+      });
+      var s1 = (LV[four[t1[0]].level]||2) + (LV[four[t1[1]].level]||2);
+      var s2 = (LV[four[t2[0]].level]||2) + (LV[four[t2[1]].level]||2);
+      cost += Math.abs(s1-s2) * 4;
+      cost += Math.random() * 0.9;
+      if(cost < bestCost){ bestCost=cost; best=pr; }
+    });
+    return {
+      a:[four[best[0][0]].id, four[best[0][1]].id],
+      b:[four[best[1][0]].id, four[best[1][1]].id],
+      score:["",""],
+      startAt: Date.now()
+    };
+  }
+
+  // 從候選 id 中挑 4 人（場次少優先）並配隊
+  function pickFour(ids, st){
+    var arr = ids.map(getP).filter(Boolean).map(function(p){
+      return { p:p, play: st.play[p.id]||0, rnd: Math.random() };
+    });
+    if(arr.length < 4) return null;
+    arr.sort(function(x,y){ return (x.play - y.play) || (x.rnd - y.rnd); });
+    return bestSplit(arr.slice(0,4).map(function(o){return o.p;}), st);
+  }
+
+  function idleIds(){ // 不在場上、不在預選
+    var used = onCourtIds().concat(state.queue);
+    return state.players.filter(function(p){ return used.indexOf(p.id) < 0; }).map(function(p){ return p.id; });
+  }
+
+  /* ---------- 手動調整出賽順序 / 換位 ---------- */
+  // 保證 pairOrder 是「預選中 4 個有效的人」
+  function ensurePairOrder(){
+    var ok = state.pairOrder && state.pairOrder.length === 4 &&
+      state.pairOrder.every(function(id){ return state.queue.indexOf(id) >= 0; });
+    if(ok) return true;
+    if(state.queue.length < 4){ state.pairOrder = []; return false; }
+
+    // 從預選中取 4 人（場次少優先），先給一個預設配法
+    var st = computeStats();
+    var court = pickFour(state.queue.slice(), st);
+    state.pairOrder = [court.a[0], court.a[1], court.b[0], court.b[1]];
+    return true;
+  }
+
+  // 讀取/寫入一個位置的球員 id
+  function readSlot(el){
+    var ct = el.getAttribute("data-ct");
+    var slot = el.getAttribute("data-slot");
+    if(ct === "pair"){
+      var i = Number(slot);
+      return state.pairOrder[i] || null;
+    }
+    var ci = Number(ct), c = state.courts[ci];
+    if(!c) return null;
+    if(slot === "a0") return c.a[0];
+    if(slot === "a1") return c.a[1];
+    if(slot === "b0") return c.b[0];
+    if(slot === "b1") return c.b[1];
+    return null;
+  }
+
+  function writeSlot(el, id){
+    var ct = el.getAttribute("data-ct");
+    var slot = el.getAttribute("data-slot");
+    if(ct === "pair"){
+      state.pairOrder[Number(slot)] = id;
+      return;
+    }
+    var c = state.courts[Number(ct)];
+    if(!c) return;
+    if(slot === "a0") c.a[0] = id;
+    else if(slot === "a1") c.a[1] = id;
+    else if(slot === "b0") c.b[0] = id;
+    else if(slot === "b1") c.b[1] = id;
+  }
+
+  function swapSlots(elA, elB){
+    if(!elA || !elB || elA === elB) return;
+
+    var aPair = elA.getAttribute("data-ct") === "pair";
+    var bPair = elB.getAttribute("data-ct") === "pair";
+    var idA = readSlot(elA), idB = readSlot(elB);
+    if(idA === null || idB === null) return;
+
+    if(aPair === bPair){
+      // 同類型：單純換位置（場上↔場上、預選↔預選）
+      writeSlot(elA, idB);
+      writeSlot(elB, idA);
+      save(); renderAll();
+      toast("已交換位置");
+      return;
+    }
+
+    // 跨區：場上 ↔ 預選（直接換人上場）
+    var courtEl = aPair ? elB : elA;
+    var pairEl  = aPair ? elA : elB;
+    var courtId = aPair ? idB : idA;   // 原本在場上的人
+    var queueId = aPair ? idA : idB;   // 原本在預選的人
+
+    writeSlot(courtEl, queueId);       // 場上換成預選那位
+    writeSlot(pairEl, courtId);        // 預選配對位換成場上那位
+
+    // 同步預選名單：預選那位上場了 → 移除；場上那位下來 → 進預選
+    var k = state.queue.indexOf(queueId);
+    if(k >= 0) state.queue.splice(k,1);
+    if(state.queue.indexOf(courtId) < 0) state.queue.push(courtId);
+
+    save(); renderAll();
+    toast("已換人上場（原場上球員回到預選）");
+  }
+
+  // 隨機重配四人（只換隊友組合）
+  function shufflePair(){
+    if(!state.pairOrder || state.pairOrder.length < 4){ toast("預選需要 4 人"); return; }
+    var arr = state.pairOrder.slice();
+    for(var i=arr.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    state.pairOrder = arr;
+    save(); renderAll();
+    toast("已重新配對");
+  }
+
+  /* ---------- 操作 ---------- */
+  function startFromQueue(){
+    var empty = -1;
+    for(var i=0;i<state.courts.length;i++){ if(!state.courts[i]){ empty=i; break; } }
+    if(empty < 0){ toast("所有場地都在使用中，先結束一場"); return; }
+    if(state.queue.length < 4){ toast("預選還差 " + (4-state.queue.length) + " 人"); return; }
+
+    var st = computeStats();
+    var court;
+    if(ensurePairOrder() && state.pairOrder.length === 4){
+      court = {
+        a: [state.pairOrder[0], state.pairOrder[1]],
+        b: [state.pairOrder[2], state.pairOrder[3]],
+        score: ["",""],
+        startAt: Date.now()
+      };
+    } else {
+      court = pickFour(state.queue.slice(), st);
+    }
+    if(!court){ toast("預選人數不足"); return; }
+
+    state.courts[empty] = court;
+    state.pairOrder = [];
+    [court.a[0],court.a[1],court.b[0],court.b[1]].forEach(function(id){
+      var k = state.queue.indexOf(id);
+      if(k >= 0) state.queue.splice(k,1);
+    });
+    save(); renderAll();
+    toast("場地 " + (empty+1) + " 開始比賽");
+  }
+
+  function autoFill(){
+    var st = computeStats();
+    var filled = 0;
+    for(var i=0;i<state.courts.length;i++){
+      if(state.courts[i]) continue;
+      // 預選優先，不足再從空閒補
+      var pool = state.queue.concat(idleIds());
+      if(pool.length < 4) break;
+      st = computeStats();
+      var court = pickFour(pool, st);
+      if(!court) break;
+      state.courts[i] = court;
+      [court.a[0],court.a[1],court.b[0],court.b[1]].forEach(function(id){
+        var k = state.queue.indexOf(id);
+        if(k >= 0) state.queue.splice(k,1);
+      });
+      filled++;
+    }
+    save(); renderAll();
+    toast(filled ? ("已排上 " + filled + " 個場地") : "沒有可排的空場或人數不足");
+  }
+
+  function finishCourt(i, autoNext){
+    var c = state.courts[i];
+    if(!c) return;
+    var endAt = Date.now();
+    var dur = Math.max(0, Math.round((endAt - (c.startAt || endAt)) / 1000));
+    state.games.push({
+      a: c.a.slice(), b: c.b.slice(),
+      score: (c.score||["",""]).slice(),
+      court: i+1,
+      dur: dur,
+      at: endAt
+    });
+    state.courts[i] = null;
+
+    if(autoNext){
+      var st = computeStats();
+      var pool = state.queue.concat(idleIds());
+      if(pool.length >= 4){
+        var court = pickFour(pool, st);
+        state.courts[i] = court;
+        [court.a[0],court.a[1],court.b[0],court.b[1]].forEach(function(id){
+          var k = state.queue.indexOf(id);
+          if(k >= 0) state.queue.splice(k,1);
+        });
+      }
+    }
+    save(); renderAll();
+    toast(autoNext ? ("已結束，場地 " + (i+1) + " 換人上場") : ("場地 " + (i+1) + " 已結束"));
+  }
+
+  /* ---------- 渲染 ---------- */
+  function renderAll(){
+    clearTapSel();
+    syncCourts();
+    renderHeader();
+    renderCourtSeg();
+    renderBoard();
+    renderQueue();
+    renderPool();
+    renderPlayers();
+    renderStats();
+    tick();
+  }
+
+  function renderHeader(){
+    var playing = onCourtIds().length;
+    document.getElementById("hPlayers").textContent = state.players.length;
+    document.getElementById("hPlaying").textContent = playing;
+    document.getElementById("capTag").textContent = "最多 " + (state.courtCount*4) + " 人上場";
+
+    document.getElementById("sOnCourt").textContent = playing;
+    document.getElementById("sQueue").textContent = state.queue.length;
+    document.getElementById("sIdle").textContent = idleIds().length;
+
+    var used = 0;
+    (state.courts||[]).forEach(function(c){ if(c) used++; });
+    document.getElementById("liveTag").textContent = used + " / " + state.courtCount + " 使用中";
+  }
+
+  function renderCourtSeg(){
+    var btns = document.querySelectorAll("#courtSeg button");
+    for(var i=0;i<btns.length;i++){
+      var n = Number(btns[i].getAttribute("data-n"));
+      btns[i].className = (n === state.courtCount) ? "on" : "";
+    }
+  }
+
+  function renderBoard(){
+    var box = document.getElementById("courtBoard");
+    var html = "";
+
+    for(var i=0;i<state.courts.length;i++){
+      var c = state.courts[i];
+      if(c){
+        html += '<div class="court playing">';
+        html += '  <div class="ch"><span class="cn">場地 ' + (i+1) + '<span class="badge-live">LIVE</span>'
+              + '<span class="timer" id="tm-'+i+'">'+ fmtDur(Math.floor((Date.now()-(c.startAt||Date.now()))/1000)) +'</span></span>';
+        html += '    <span class="scorebox">比數 <input type="number" data-c="'+i+'" data-s="0" value="'+(c.score?c.score[0]:"")+'">'
+              + ' : <input type="number" data-c="'+i+'" data-s="1" value="'+(c.score?c.score[1]:"")+'"></span></div>';
+        html += '  <div class="teams">';
+        html += '    <div class="team">'
+              + '<span class="pl sl" data-ct="'+i+'" data-slot="a0">' + esc(pName(c.a[0])) + '</span>'
+              + '<span class="pl sl" data-ct="'+i+'" data-slot="a1">' + esc(pName(c.a[1])) + '</span>'
+              + '</div>';
+        html += '    <div class="vs">VS</div>';
+        html += '    <div class="team">'
+              + '<span class="pl sl" data-ct="'+i+'" data-slot="b0">' + esc(pName(c.b[0])) + '</span>'
+              + '<span class="pl sl" data-ct="'+i+'" data-slot="b1">' + esc(pName(c.b[1])) + '</span>'
+              + '</div>';
+        html += '  </div>';
+        html += '  <div class="drag-tip">拖曳名字到另一位球員身上即可交換；拖到上方「出賽配對」可換人上場</div>';
+        html += '  <div class="acts">';
+        html += '    <button class="btn ghost sm" data-finish="'+i+'">結束本場</button>';
+        html += '    <button class="btn sm" data-swap="'+i+'">結束並換人</button>';
+        html += '  </div>';
+        html += '</div>';
+      } else {
+        html += '<div class="court">';
+        html += '  <div class="ch"><span class="cn">場地 ' + (i+1) + '</span><span style="font-size:11px;color:#b6c2ba">空場</span></div>';
+        html += '  <div class="cempty">尚無人上場，預選 4 人後按「開始」或「自動排滿空場」</div>';
+        html += '</div>';
+      }
+    }
+    box.innerHTML = html || '<div class="empty">沒有場地</div>';
+
+    var inputs = box.querySelectorAll("input[data-c]");
+    for(var k=0;k<inputs.length;k++){
+      inputs[k].oninput = function(){
+        var ci = Number(this.getAttribute("data-c"));
+        var si = Number(this.getAttribute("data-s"));
+        var cc = state.courts[ci];
+        if(!cc) return;
+        if(!cc.score) cc.score = ["",""];
+        cc.score[si] = this.value;
+        save();
+      };
+    }
+    box.querySelectorAll("[data-finish]").forEach(function(b){
+      b.onclick = function(){ finishCourt(Number(b.getAttribute("data-finish")), false); };
+    });
+    box.querySelectorAll("[data-swap]").forEach(function(b){
+      b.onclick = function(){ finishCourt(Number(b.getAttribute("data-swap")), true); };
+    });
+  }
+
+  function renderQueue(){
+    var box = document.getElementById("queueArea");
+    document.getElementById("queueTag").textContent = state.queue.length + " 人";
+
+    var hasPair = ensurePairOrder();
+
+    if(!state.queue.length){
+      box.innerHTML = '<div class="empty" style="padding:12px 0">尚未預選任何人</div>';
+    } else {
+      var h = '<div class="chips">';
+      state.queue.forEach(function(id){
+        var inPair = state.pairOrder.indexOf(id) >= 0;
+        h += '<span class="chip ' + (inPair ? 'on' : '') + '" data-q="'+id+'">' + esc(pName(id)) + '<span class="mini">✕</span></span>';
+      });
+      h += '</div>';
+
+      // 4 人已湊齊 → 顯示出賽配對，可拖曳調整
+      if(hasPair){
+        h += '<div class="court playing preview" style="margin-top:13px;margin-bottom:0">';
+        h += '  <div class="ch"><span class="cn">下一場出賽配對</span>'
+           + '<span style="font-size:11px;color:var(--sub)">可拖曳調整</span></div>';
+        h += '  <div class="teams">';
+        h += '    <div class="team">'
+           + '<span class="pl sl" data-ct="pair" data-slot="0">' + esc(pName(state.pairOrder[0])) + '</span>'
+           + '<span class="pl sl" data-ct="pair" data-slot="1">' + esc(pName(state.pairOrder[1])) + '</span>'
+           + '</div>';
+        h += '    <div class="vs">VS</div>';
+        h += '    <div class="team">'
+           + '<span class="pl sl" data-ct="pair" data-slot="2">' + esc(pName(state.pairOrder[2])) + '</span>'
+           + '<span class="pl sl" data-ct="pair" data-slot="3">' + esc(pName(state.pairOrder[3])) + '</span>'
+           + '</div>';
+        h += '  </div>';
+        h += '  <div class="acts"><button class="btn ghost sm" id="shufflePairBtn">重新配對</button></div>';
+        h += '</div>';
+      }
+
+      box.innerHTML = h;
+
+      box.querySelectorAll("[data-q]").forEach(function(el){
+        el.onclick = function(){
+          var id = el.getAttribute("data-q");
+          var k = state.queue.indexOf(id);
+          if(k >= 0){
+            state.queue.splice(k,1);
+            state.pairOrder = state.pairOrder.filter(function(x){ return x !== id; });
+          }
+          save(); renderAll();
+        };
+      });
+
+      var sb = document.getElementById("shufflePairBtn");
+      if(sb) sb.onclick = shufflePair;
+    }
+
+    var hint = document.getElementById("queueHint");
+    if(state.queue.length && state.queue.length % 4 !== 0){
+      hint.textContent = "再選 " + (4 - state.queue.length % 4) + " 人即可湊成下一場。";
+    } else if(state.queue.length >= 4){
+      hint.textContent = "已湊滿，確認上面的配對後按「開始」送上一塊空場地。";
+    } else {
+      hint.textContent = "在下方點球員加入預選，湊滿 4 人按「開始」就會排上空場地。";
+    }
+  }
+
+  function renderPool(){
+    var box = document.getElementById("poolArea");
+    var playing = onCourtIds();
+    var h = "";
+
+    state.players.forEach(function(p){
+      var isPlaying = playing.indexOf(p.id) >= 0;
+      var inQueue = state.queue.indexOf(p.id) >= 0;
+      var cls = isPlaying ? "chip playing" : (inQueue ? "chip on" : "chip");
+      var tag = isPlaying ? '<span class="mini">場上</span>' : (inQueue ? '<span class="mini">預選</span>' : "");
+      h += '<span class="'+cls+'" data-p="'+p.id+'">' + esc(p.name) + tag + '</span>';
+    });
+
+    box.innerHTML = h || "";
+    document.getElementById("poolEmpty").classList.toggle("hidden", state.players.length > 0);
+    document.getElementById("poolTag").textContent = "空閒 " + idleIds().length + " 人";
+
+    box.querySelectorAll("[data-p]").forEach(function(el){
+      el.onclick = function(){
+        var id = el.getAttribute("data-p");
+        if(onCourtIds().indexOf(id) >= 0){ toast("這位球員正在場上"); return; }
+        var k = state.queue.indexOf(id);
+        if(k >= 0) state.queue.splice(k,1);
+        else state.queue.push(id);
+        save(); renderAll();
+      };
+    });
+  }
+
+  function renderPlayers(){
+    var ul = document.getElementById("playerList");
+    if(!ul) return;
+    var st = computeStats();
+    ul.innerHTML = "";
+
+    document.getElementById("listCount").textContent = state.players.length + " 人";
+    document.getElementById("emptyTip").classList.toggle("hidden", state.players.length > 0);
+
+    state.players.forEach(function(p,i){
+      var li = document.createElement("li");
+
+      var idx = document.createElement("div");
+      idx.className = "idx"; idx.textContent = i+1;
+
+      var nm = document.createElement("div");
+      nm.className = "pname";
+      nm.appendChild(document.createTextNode(p.name));
+      var meta = document.createElement("span");
+      meta.className = "pmeta";
+      meta.textContent = (st.play[p.id]||0) + " 場";
+      nm.appendChild(meta);
+
+      var se = document.createElement("select");
+      se.className = "lvl";
+      ["","A","B","C"].forEach(function(v){
+        var o = document.createElement("option");
+        o.value = v; o.textContent = (v==="" ? "－" : v);
+        if((p.level||"")===v) o.selected = true;
+        se.appendChild(o);
+      });
+      se.onchange = function(){ p.level = se.value; save(); };
+
+      var del = document.createElement("button");
+      del.className = "del"; del.textContent = "✕";
+      del.onclick = function(){
+        if(!confirm("移除球員「" + p.name + "」？")) return;
+        state.players = state.players.filter(function(x){ return x.id !== p.id; });
+        state.queue = state.queue.filter(function(x){ return x !== p.id; });
+        save(); renderAll();
+      };
+
+      li.appendChild(idx); li.appendChild(nm); li.appendChild(se); li.appendChild(del);
+      ul.appendChild(li);
+    });
+  }
+
+  function gameText(g){
+    var sc = (g.score && (g.score[0]!=="" || g.score[1]!==""))
+      ? ' <b style="color:var(--teal)">' + esc(g.score[0]||0) + ':' + esc(g.score[1]||0) + '</b>' : "";
+    var du = (typeof g.dur === "number")
+      ? ' <span style="font-size:11px;color:var(--sub);background:#f0f4f1;border-radius:20px;padding:1px 7px">用時 ' + fmtDur(g.dur) + '</span>' : "";
+    return '場' + (g.court||1) + '　' + esc(pName(g.a[0])) + '＋' + esc(pName(g.a[1]))
+         + ' <span style="color:#c3cfc7">vs</span> '
+         + esc(pName(g.b[0])) + '＋' + esc(pName(g.b[1])) + sc + du;
+  }
+
+  function renderStats(){
+    var tb = document.querySelector("#statTable tbody");
+    if(!tb) return;
+    var st = computeStats();
+    tb.innerHTML = "";
+
+    var hasGames = state.games.length > 0;
+    document.getElementById("statEmpty").classList.toggle("hidden", hasGames || state.players.length === 0);
+    document.getElementById("histTag").textContent = state.games.length + " 場";
+
+    var max = 1;
+    state.players.forEach(function(p){ max = Math.max(max, st.play[p.id]||0); });
+
+    var onNow = onCourtIds();
+    state.players.forEach(function(p){
+      var tr = document.createElement("tr");
+      var live = onNow.indexOf(p.id) >= 0
+        ? ' <span style="font-size:10px;background:#12a150;color:#fff;border-radius:20px;padding:1px 6px;vertical-align:1px">場上</span>' : '';
+      tr.innerHTML =
+        '<td>' + esc(p.name) + live + '<div class="bar"><i style="width:' + Math.round((st.play[p.id]||0)/max*100) + '%"></i></div></td>'
+        + '<td class="num">' + (st.play[p.id]||0) + '</td>'
+        + '<td class="num">' + (st.win[p.id]||0) + '</td>'
+        + '<td class="num">' + (st.lose[p.id]||0) + '</td>';
+      tb.appendChild(tr);
+    });
+
+    var hist = document.getElementById("history");
+    if(!state.games.length){
+      hist.innerHTML = '<div class="empty">還沒有完成紀錄</div>';
+      return;
+    }
+    var h = "";
+    state.games.slice().reverse().slice(0,30).forEach(function(g){
+      h += '<div style="font-size:13.5px;padding:6px 0;border-bottom:1px solid #f4f7f5">' + gameText(g) + '</div>';
+    });
+    hist.innerHTML = h;
+  }
+
+  /* ---------- 文字匯出 ---------- */
+  function boardText(){
+    var lines = ["🏸 羽球場地現況"];
+    (state.courts||[]).forEach(function(c,i){
+      if(c){
+        var el = Math.floor((Date.now() - (c.startAt||Date.now()))/1000);
+        lines.push("場地" + (i+1) + "：" + pName(c.a[0]) + "＋" + pName(c.a[1])
+                 + " vs " + pName(c.b[0]) + "＋" + pName(c.b[1])
+                 + "（已打 " + fmtDur(el) + "）");
+      } else {
+        lines.push("場地" + (i+1) + "：空場");
+      }
+    });
+    if(state.queue.length) lines.push("待上場：" + state.queue.map(pName).join("、"));
+    return lines.join("\n");
+  }
+
+  function copyText(text, okMsg){
+    if(!text){ toast("沒有內容可複製"); return; }
+    function done(){ toast(okMsg||"已複製"); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){ toast("複製失敗"); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else fallback();
+  }
+
+  /* ---------- 事件 ---------- */
+  function addPlayer(name){
+    name = (name||"").trim();
+    if(!name) return false;
+    if(name.length > 12) name = name.slice(0,12);
+    state.players.push({ id:uid(), name:name, level:"" });
+    return true;
+  }
+
+  document.getElementById("addBtn").onclick = function(){
+    var inp = document.getElementById("nameInput");
+    if(addPlayer(inp.value)){ inp.value=""; save(); renderAll(); inp.focus(); }
+    else toast("請先輸入名字");
+  };
+  document.getElementById("nameInput").addEventListener("keydown", function(e){
+    if(e.key === "Enter") document.getElementById("addBtn").click();
+  });
+
+  document.getElementById("courtSeg").addEventListener("click", function(e){
+    var b = e.target.closest("button");
+    if(!b) return;
+    var n = Number(b.getAttribute("data-n"));
+    if(n < state.courtCount){
+      var busy = state.courts.slice(n).some(function(c){ return !!c; });
+      if(busy && !confirm("減少的場地上有球員，會把他們放回預選，繼續嗎？")) return;
+    }
+    state.courtCount = n;
+    syncCourts(); save(); renderAll();
+  });
+
+  document.getElementById("startBtn").onclick = startFromQueue;
+  document.getElementById("autoFillBtn").onclick = autoFill;
+
+  document.getElementById("clearQueueBtn").onclick = function(){
+    if(!state.queue.length) return;
+    state.queue = []; save(); renderAll();
+    toast("已清空預選");
+  };
+
+  document.getElementById("clearBtn").onclick = function(){
+    if(!state.players.length) return;
+    if(!confirm("清空所有球員？紀錄會保留。")) return;
+    state.players = []; state.queue = [];
+    state.courts = state.courts.map(function(){ return null; });
+    save(); renderAll();
+    toast("名單已清空");
+  };
+
+  document.getElementById("exportBtn").onclick = function(){
+    if(!state.players.length){ toast("名單是空的"); return; }
+    copyText(state.players.map(function(p){return p.name;}).join("\n"), "名單已複製");
+  };
+
+  document.getElementById("bulkBtn").onclick = function(){
+    var raw = document.getElementById("bulkInput").value || "";
+    var names = raw.split(/[\n,，、;；\s]+/).map(function(s){return s.trim();}).filter(Boolean);
+    if(!names.length){ toast("沒有可匯入的名字"); return; }
+    var added = 0;
+    names.forEach(function(n){ if(addPlayer(n)) added++; });
+    document.getElementById("bulkInput").value = "";
+    save(); renderAll();
+    toast("已加入 " + added + " 人");
+  };
+
+  document.getElementById("undoGame").onclick = function(){
+    if(!state.games.length){ toast("沒有可撤銷的紀錄"); return; }
+    var g = state.games[state.games.length-1];
+    if(!confirm("撤銷最後一場紀錄？（球員不會自動回到場上）")) return;
+    state.games.pop();
+    save(); renderAll();
+    toast("已撤銷");
+  };
+
+  document.getElementById("resetAll").onclick = function(){
+    if(!state.games.length){ toast("沒有紀錄"); return; }
+    if(!confirm("清除所有完成紀錄？（名單與場地現況保留）")) return;
+    state.games = []; save(); renderAll();
+    toast("紀錄已清除");
+  };
+
+  /* 資料碼 */
+  function encodeState(){
+    var slim = {
+      c: state.courtCount,
+      p: state.players.map(function(p){ return [p.id, p.name, p.level||""]; }),
+      q: state.queue,
+      po: state.pairOrder,
+      u: state.courts.map(function(c){ return c ? [c.a, c.b, c.score||["",""], c.startAt||Date.now()] : null; }),
+      g: state.games.map(function(g){ return [g.a, g.b, g.score||["",""], g.court||1, g.dur||0, g.at||Date.now()]; })
+    };
+    return btoa(encodeURIComponent(JSON.stringify(slim)));
+  }
+  function decodeState(code){
+    code = (code||"").trim().replace(/\s+/g,"");
+    if(!code) return false;
+    var o;
+    try{ o = JSON.parse(decodeURIComponent(atob(code))); }catch(e){ return false; }
+    if(!o || !Array.isArray(o.p)) return false;
+
+    var map = {};
+    var players = o.p.map(function(t){
+      var id = t[0] || uid();
+      map[t[0]] = id;
+      return { id:id, name:(t[1]||"未命名"), level:(t[2]||"") };
+    });
+    function m(id){ return map[id] || id; }
+
+    state.players = players;
+    state.courtCount = o.c || 3;
+    state.queue = (o.q||[]).map(m);
+    state.pairOrder = (o.po||[]).map(m);
+    state.courts = (o.u||[]).map(function(c){
+      if(!c) return null;
+      return {
+        a:[m(c[0][0]), m(c[0][1])],
+        b:[m(c[1][0]), m(c[1][1])],
+        score: c[2] || ["",""],
+        startAt: c[3] || Date.now()
+      };
+    });
+    state.games = (o.g||[]).map(function(g){
+      return {
+        a:[m(g[0][0]),m(g[0][1])],
+        b:[m(g[1][0]),m(g[1][1])],
+        score: g[2] || ["",""],
+        court: g[3] || 1,
+        dur: g[4] || 0,
+        at: g[5] || Date.now()
+      };
+    });
+    save();
+    return true;
+  }
+
+  document.getElementById("copyCode").onclick = function(){
+    var code = encodeState();
+    document.getElementById("shareCode").value = code;
+    copyText(code, "資料碼已複製，貼給朋友即可同步");
+  };
+  document.getElementById("importCode").onclick = function(){
+    var code = document.getElementById("shareCode").value;
+    if(!code || !code.trim()){ toast("請先貼上資料碼"); return; }
+    if(!confirm("匯入會覆蓋這台手機目前的資料，確定嗎？")) return;
+    if(decodeState(code)){ renderAll(); toast("匯入成功"); }
+    else toast("資料碼格式不正確");
+  };
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.onclick = function(){
+      document.querySelectorAll(".tabs button").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      var tab = b.getAttribute("data-tab");
+      document.getElementById("view-court").classList.toggle("hidden", tab !== "court");
+      document.getElementById("view-signup").classList.toggle("hidden", tab !== "signup");
+      document.getElementById("view-stats").classList.toggle("hidden", tab !== "stats");
+      window.scrollTo({ top:0, behavior:"smooth" });
+    };
+  });
+
+  /* ---------- 拖曳 / 點選換位 ---------- */
+  var press = null;     // 目前按下的球員位
+  var tapSel = null;    // 點選待交換的球員位
+
+  function clearTapSel(){
+    if(tapSel){ tapSel.classList.remove("sel"); tapSel = null; }
+  }
+
+  document.addEventListener("pointerdown", function(e){
+    var el = e.target.closest ? e.target.closest(".sl") : null;
+    if(!el){ clearTapSel(); return; }
+    press = { el: el, x: e.clientX, y: e.clientY, moved: false };
+    el.classList.add("press");
+  });
+
+  document.addEventListener("pointermove", function(e){
+    if(!press) return;
+    if(!press.moved && (Math.abs(e.clientX - press.x) > 8 || Math.abs(e.clientY - press.y) > 8)){
+      press.moved = true;
+      press.el.classList.add("dragging");
+      clearTapSel();
+    }
+    if(press.moved){
+      if(e.cancelable) e.preventDefault();
+      var over = document.elementFromPoint(e.clientX, e.clientY);
+      var t = over && over.closest ? over.closest(".sl") : null;
+      document.querySelectorAll(".sl.over").forEach(function(x){ if(x !== t) x.classList.remove("over"); });
+      if(t && t !== press.el) t.classList.add("over");
+    }
+  }, { passive: false });
+
+  document.addEventListener("pointerup", function(e){
+    if(!press) return;
+    var src = press.el;
+    src.classList.remove("press");
+
+    if(press.moved){
+      src.classList.remove("dragging");
+      var over = document.elementFromPoint(e.clientX, e.clientY);
+      var t = over && over.closest ? over.closest(".sl") : null;
+      document.querySelectorAll(".sl.over").forEach(function(x){ x.classList.remove("over"); });
+      if(t && t !== src) swapSlots(src, t);
+    } else {
+      if(tapSel === src){
+        src.classList.remove("sel"); tapSel = null;
+      } else if(tapSel){
+        swapSlots(tapSel, src);
+        tapSel.classList.remove("sel"); tapSel = null;
+      } else {
+        tapSel = src; src.classList.add("sel");
+        toast("再點另一位球員即可交換");
+      }
+    }
+    press = null;
+  });
+
+  document.addEventListener("pointercancel", function(){
+    if(press){ press.el.classList.remove("press","dragging"); press = null; }
+    document.querySelectorAll(".sl.over").forEach(function(x){ x.classList.remove("over"); });
+  });
+
+  load();
+  renderAll();
+})();
+</script>
+</body>
+</html>
